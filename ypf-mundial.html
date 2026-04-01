@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>YPF x Sh! - Cargá $7.777 y Ganá el Mundial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ypf-blue: #0055a5;
+    --ypf-dark: #003a75;
+    --ypf-panel: #1a6cb5;
+    --sh-pink: #f4b220;
+    --sh-orange: #d49a10;
+    --gold: #ffd700;
+    --neon-green: #39ff14;
+    --display-green: #00ff88;
+    --dark: #0a0a1a;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(0,85,165,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(244,178,32,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(255,106,0,0.08) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .game-container {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* ========== HEADER ========== */
+  .brand-header {
+    text-align: center;
+    margin: 8px 0 6px;
+    width: 100%;
+  }
+  .brand-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .brand-ypf {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: white;
+    background: linear-gradient(135deg, var(--ypf-blue), var(--ypf-dark));
+    padding: 3px 14px;
+    border-radius: 6px;
+    letter-spacing: 2px;
+  }
+  .brand-x {
+    font-size: 18px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+  .brand-sh {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    background: linear-gradient(135deg, #f4b220, #e6a010);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .promo-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .subtitle {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Chances */
+  .chances-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 5px 16px;
+    font-size: 12px;
+  }
+  .chances-count {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 15px;
+  }
+
+  /* How to play */
+  .how-to-play {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    line-height: 1.5;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  /* ========== SURTIDOR (GAS PUMP) ========== */
+  .surtidor {
+    width: 100%;
+    position: relative;
+    margin: 4px 0;
+  }
+
+  /* Top panel - the display area (grey/white like real pump) */
+  .surtidor-display-panel {
+    background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%);
+    border-radius: 12px 12px 0 0;
+    padding: 16px 14px 12px;
+    border: 2px solid #999;
+    border-bottom: none;
+    position: relative;
+  }
+
+  .casino-lights {
+    position: absolute;
+    inset: -3px;
+    border-radius: 14px 14px 0 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+  .casino-lights.on {
+    opacity: 1;
+    background: conic-gradient(from 0deg, var(--gold), var(--sh-pink), var(--sh-orange), var(--gold), var(--sh-pink), var(--sh-orange), var(--gold));
+    animation: casinoSpin 1s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+  @keyframes casinoSpin {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  /* Display rows like the real pump */
+  .display-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding: 0 4px;
+  }
+  .display-row:last-child { margin-bottom: 0; }
+
+  .display-row .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex: 0 0 auto;
+    width: 100px;
+  }
+
+  .display-screen {
+    flex: 1;
+    background: #111;
+    border-radius: 4px;
+    padding: 6px 10px;
+    text-align: right;
+    border: 1px solid #666;
+    box-shadow: inset 0 1px 6px rgba(0,0,0,0.6);
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .display-screen .value {
+    font-family: 'Share Tech Mono', 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--display-green);
+    text-shadow: 0 0 8px rgba(0,255,136,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Main total - bigger */
+  .display-row.main-total .display-screen {
+    padding: 8px 10px;
+    min-height: 46px;
+  }
+  .display-row.main-total .value {
+    font-size: 34px;
+    text-shadow: 0 0 12px rgba(0,255,136,0.5), 0 0 25px rgba(0,255,136,0.2);
+  }
+
+  .display-row.main-total .value.near {
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(255,215,0,0.6), 0 0 25px rgba(255,215,0,0.3);
+    animation: nearPulse 0.15s ease-in-out infinite alternate;
+  }
+  .display-row.main-total .value.exact {
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.5), 0 0 60px rgba(255,215,0,0.3);
+    animation: winGlow 0.5s ease-in-out infinite alternate;
+  }
+  .display-row.main-total .value.over {
+    color: #ff3333;
+    text-shadow: 0 0 12px rgba(255,51,51,0.6);
+  }
+
+  @keyframes nearPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+  }
+  @keyframes winGlow {
+    0% { transform: scale(1); filter: brightness(1); }
+    100% { transform: scale(1.04); filter: brightness(1.3); }
+  }
+
+  /* Target indicator below display */
+  .target-badge {
+    text-align: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #999;
+  }
+  .target-badge span {
+    font-size: 11px;
+    color: #555;
+    font-weight: 600;
+  }
+  .target-badge strong {
+    font-family: 'Orbitron', sans-serif;
+    color: #c00;
+    font-size: 13px;
+  }
+
+  /* Diff indicator */
+  .diff-indicator {
+    text-align: center;
+    margin-top: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    min-height: 18px;
+  }
+  .diff-indicator.close { color: #c90; }
+  .diff-indicator.very-close { color: #e60; font-size: 14px; animation: diffPulse 0.15s ease-in-out infinite alternate; }
+  .diff-indicator.almost { color: #c00; font-size: 16px; font-weight: 700; animation: diffPulse 0.1s ease-in-out infinite alternate; }
+  @keyframes diffPulse {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+
+  /* ========== BLUE PANEL (pump body) ========== */
+  .surtidor-body {
+    background: linear-gradient(180deg, var(--ypf-blue) 0%, var(--ypf-dark) 100%);
+    border-radius: 0 0 12px 12px;
+    border: 2px solid #004a8a;
+    border-top: none;
+    padding: 14px 10px 16px;
+    position: relative;
+  }
+
+  /* Fuel type labels row */
+  .fuel-labels {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+  .fuel-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .fuel-infinia { background: #00b4d8; color: white; }
+  .fuel-super { background: #0066cc; color: white; }
+  .fuel-infinia-d { background: #2d8a4e; color: white; }
+  .fuel-diesel { background: #e6a817; color: #333; }
+
+  /* Nozzles row */
+  .nozzles-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-bottom: 8px;
+  }
+
+  .nozzle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 0.1s;
+  }
+  .nozzle:active, .nozzle.pressing { transform: translateY(4px) scale(0.96); }
+
+  .nozzle-hose {
+    width: 6px;
+    height: 28px;
+    background: #222;
+    border-radius: 3px;
+    position: relative;
+  }
+  .nozzle-hose::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 8px;
+    background: #444;
+    border-radius: 2px;
+  }
+
+  .nozzle-handle {
+    width: 28px;
+    height: 42px;
+    border-radius: 4px 4px 8px 8px;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.2);
+  }
+  .nozzle-handle::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 10px;
+    background: #555;
+    border-radius: 0 0 3px 3px;
+  }
+
+  .nozzle-1 .nozzle-handle { background: linear-gradient(180deg, #4dd8e8, #00a0c0); }
+  .nozzle-2 .nozzle-handle { background: linear-gradient(180deg, #4488dd, #0055aa); }
+  .nozzle-3 .nozzle-handle { background: linear-gradient(180deg, #44bb66, #228844); }
+  .nozzle-4 .nozzle-handle { background: linear-gradient(180deg, #f0d040, #d4a800); }
+
+  /* Selected nozzle glow */
+  .nozzle.selected .nozzle-handle {
+    box-shadow: 0 0 15px rgba(255,215,0,0.5), 0 3px 8px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+  }
+  .nozzle.pressing .nozzle-handle {
+    box-shadow: 0 0 25px rgba(255,215,0,0.7), 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  /* Pump instruction */
+  .pump-instruction {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* Big pump button below surtidor */
+  .pump-btn-container {
+    margin: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .pump-btn {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(145deg, var(--sh-pink), var(--sh-orange));
+    box-shadow:
+      0 0 25px rgba(244,178,32,0.3),
+      0 6px 25px rgba(0,0,0,0.4),
+      inset 0 -3px 8px rgba(0,0,0,0.3),
+      inset 0 3px 8px rgba(255,255,255,0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .pump-btn:active, .pump-btn.pressing {
+    transform: scale(0.95);
+    box-shadow:
+      0 0 45px rgba(244,178,32,0.5),
+      0 3px 12px rgba(0,0,0,0.4),
+      inset 0 3px 8px rgba(0,0,0,0.4),
+      inset 0 -2px 4px rgba(255,255,255,0.1);
+  }
+  .pump-btn .btn-icon { font-size: 36px; display: block; line-height: 1; }
+  .pump-btn .btn-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 3px;
+  }
+  .pump-btn-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(244,178,32,0.3);
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  .pump-btn.pressing .pump-btn-ring {
+    border-color: rgba(255,215,0,0.5);
+    animation: ringPulseFast 0.4s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.3; }
+  }
+  @keyframes ringPulseFast {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.5; }
+  }
+
+  /* Speed bar */
+  .speed-bar-container {
+    width: 100%;
+    max-width: 260px;
+    margin: 6px 0;
+  }
+  .speed-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 3px;
+  }
+  .speed-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .speed-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-green), var(--gold), var(--sh-pink));
+    border-radius: 2px;
+    transition: width 0.1s;
+  }
+
+  /* ========== OVERLAYS ========== */
+  .result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .result-overlay.show { display: flex; }
+  .result-overlay.win { background: radial-gradient(ellipse at center, rgba(255,215,0,0.15) 0%, rgba(0,0,0,0.95) 70%); }
+  .result-overlay.lose { background: radial-gradient(ellipse at center, rgba(255,51,51,0.08) 0%, rgba(0,0,0,0.95) 70%); }
+  .result-overlay.near-miss { background: radial-gradient(ellipse at center, rgba(255,106,0,0.12) 0%, rgba(0,0,0,0.95) 70%); }
+
+  .result-card {
+    background: linear-gradient(180deg, #1a1a2e, #0f0f20);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    max-width: 350px;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    animation: cardAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes cardAppear {
+    0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .result-card.win-card {
+    border-color: rgba(255,215,0,0.3);
+    box-shadow: 0 0 60px rgba(255,215,0,0.2);
+  }
+  .result-card.win-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, var(--gold), var(--sh-pink), var(--gold), var(--sh-orange));
+    background-size: 400% 400%;
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite;
+  }
+  @keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .result-emoji { font-size: 48px; margin-bottom: 10px; }
+  .result-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .win-card .result-title {
+    background: linear-gradient(135deg, var(--gold), #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 24px;
+    animation: shimmer 2s ease-in-out infinite;
+    background-size: 200% 100%;
+  }
+  .result-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin: 10px 0;
+  }
+  .win-card .result-amount { color: var(--gold); }
+  .lose-card .result-amount { color: #ff5555; }
+  .near-card .result-amount { color: var(--sh-orange); }
+  .result-diff {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+  }
+  .result-prize {
+    background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,106,0,0.1));
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .result-prize strong { color: var(--gold); font-size: 14px; }
+  .result-message {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    margin: 6px 0;
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    margin-top: 14px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.15s;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #f4b220, #e6a010); color: #1a1a2e; font-weight: 800; box-shadow: 0 4px 16px rgba(244,178,32,0.3); }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.1); }
+  .share-row { display: flex; gap: 7px; width: 100%; }
+  .share-row .btn { flex: 1; font-size: 12px; }
+  .btn-wa { background: #25D366; color: white; }
+  .btn-tw { background: #1DA1F2; color: white; }
+  .share-hint { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 3px; text-align: center; }
+
+  /* Shake & Confetti */
+  .shake { animation: shake 0.3s ease-in-out; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px) rotate(-0.5deg); }
+    40% { transform: translateX(4px) rotate(0.5deg); }
+    60% { transform: translateX(-3px) rotate(-0.3deg); }
+    80% { transform: translateX(3px) rotate(0.3deg); }
+  }
+  #confetti-canvas { position: fixed; inset: 0; z-index: 99; pointer-events: none; }
+
+  /* Footer */
+  .footer {
+    margin-top: auto;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 9px;
+    color: rgba(255,255,255,0.2);
+    line-height: 1.6;
+  }
+  .footer a { color: #f4b220; text-decoration: none; }
+
+  /* Pump active glow on body */
+  .surtidor-body.active {
+    box-shadow: inset 0 0 30px rgba(0,255,136,0.08);
+  }
+
+  @media (max-height: 700px) {
+    .display-row.main-total .value { font-size: 28px; }
+    .display-row.main-total .display-screen { min-height: 38px; padding: 6px 8px; }
+    .pump-btn { width: 110px; height: 110px; }
+    .nozzle-handle { height: 34px; width: 24px; }
+    .nozzle-hose { height: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="game-container" id="gameContainer">
+
+  <!-- HEADER -->
+  <div class="brand-header">
+    <div class="brand-logos">
+      <div class="brand-ypf">YPF</div>
+      <span class="brand-x">&times;</span>
+      <div class="brand-sh">Sh!</div>
+    </div>
+    <div class="promo-title">&#9917; Ruta al Mundial 2026 &#9917;</div>
+    <div class="subtitle">DRINKSH.COM</div>
+  </div>
+
+  <!-- CHANCES -->
+  <div class="chances-bar">
+    <span>&#9981;</span>
+    <span>Intentos:</span>
+    <span class="chances-count" id="chancesCount">3</span>
+    <span style="color:rgba(255,255,255,0.2)">|</span>
+    <span>&#127942;</span>
+    <span style="font-size:11px; color: rgba(255,255,255,0.5)">Mejor: $<span id="bestScore">0.000</span></span>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div class="how-to-play">
+    &#127919; Mantené presionado el botón para cargar nafta.<br>
+    Soltá justo en <strong style="color:var(--gold)">$7.777</strong> y ganate una chance para viajar al Mundial.
+  </div>
+
+  <!-- ========== SURTIDOR ========== -->
+  <div class="surtidor" id="surtidor">
+
+    <!-- Display Panel (grey top) -->
+    <div class="surtidor-display-panel" id="displayPanel">
+      <div class="casino-lights" id="casinoLights"></div>
+
+      <!-- Total a pagar (main) -->
+      <div class="display-row main-total">
+        <div class="label">Total a pagar</div>
+        <div class="display-screen">
+          <span class="value" id="amountDisplay">0.000</span>
+        </div>
+      </div>
+
+      <!-- Litros -->
+      <div class="display-row">
+        <div class="label">Litros</div>
+        <div class="display-screen">
+          <span class="value" id="litersDisplay" style="font-size:18px;">0.00</span>
+        </div>
+      </div>
+
+      <!-- Precio por litro -->
+      <div class="display-row">
+        <div class="label">Precio por litro</div>
+        <div class="display-screen">
+          <span class="value" id="pricePerLiter" style="font-size:18px;">1999.00</span>
+        </div>
+      </div>
+
+      <!-- Target -->
+      <div class="target-badge">
+        <span>META: </span><strong>$7.777</strong>
+      </div>
+
+      <div class="diff-indicator" id="diffIndicator"></div>
+    </div>
+
+    <!-- Blue pump body -->
+    <div class="surtidor-body" id="pumpBody">
+
+      <!-- Fuel type labels -->
+      <div class="fuel-labels">
+        <span class="fuel-label fuel-infinia">Infinia</span>
+        <span class="fuel-label fuel-super">Super</span>
+        <span class="fuel-label fuel-infinia-d">Infinia<br>Diesel</span>
+        <span class="fuel-label fuel-diesel">Diesel<br>500</span>
+      </div>
+
+      <!-- Nozzles -->
+      <div class="nozzles-row">
+        <div class="nozzle nozzle-1 selected" data-fuel="infinia">
+          <div class="nozzle-hose"></div>
+          <div class="nozzle-handle"></div>
+        </div>
+        <div class="nozzle nozzle-2" data-fuel="super">
+          <div class="nozzle-hose"></div>
+          <div class="nozzle-handle"></div>
+        </div>
+        <div class="nozzle nozzle-3" data-fuel="diesel-i">
+          <div class="nozzle-hose"></div>
+          <div class="nozzle-handle"></div>
+        </div>
+        <div class="nozzle nozzle-4" data-fuel="diesel-500">
+          <div class="nozzle-hose"></div>
+          <div class="nozzle-handle"></div>
+        </div>
+      </div>
+
+      <div class="pump-instruction" id="pumpInstruction">MANTENÉ PRESIONADO PARA CARGAR</div>
+    </div>
+  </div>
+
+  <!-- Big Pump Button -->
+  <div class="pump-btn-container">
+    <button class="pump-btn" id="pumpBtn">
+      <div class="pump-btn-ring"></div>
+      <span class="btn-icon">&#9981;</span>
+      <span class="btn-text">Cargar</span>
+    </button>
+  </div>
+
+  <!-- Speed bar -->
+  <div class="speed-bar-container">
+    <div class="speed-label">Velocidad de carga</div>
+    <div class="speed-bar"><div class="speed-bar-fill" id="speedBarFill"></div></div>
+  </div>
+
+  <!-- Sh! product image -->
+  <div style="text-align:center; margin: 10px 0 4px;">
+    <img src="sh-latas.png" alt="Sh! Energy Drink - 100% Miel Pura" style="max-width: 264px; width: 100%; height: auto; filter: drop-shadow(0 4px 16px rgba(244,178,32,0.3));">
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Promoción válida. Sin obligación de compra.<br>
+    <a href="https://www.drinksh.com" target="_blank">www.drinksh.com</a> · YPF Argentina
+  </div>
+</div>
+
+<!-- WIN OVERLAY -->
+<div class="result-overlay win" id="winOverlay">
+  <div class="result-card win-card">
+    <div class="result-emoji">&#127942;&#9917;&#127881;</div>
+    <div class="result-title">¡¡¡GANASTE!!!</div>
+    <div class="result-amount" id="winAmount">$7.777</div>
+    <div class="result-prize">
+      <strong>&#127915; ¡Estás participando por un viaje al Mundial 2026!</strong><br>
+      Te mandamos un mail con los detalles. ¡Preparate la valija, crack!
+    </div>
+    <div class="result-message">Compartí con tus amigos y sumales chances a ellos también.</div>
+    <div class="btn-group">
+      <div class="share-row">
+        <button class="btn btn-wa" onclick="shareWhatsApp(true)">WhatsApp</button>
+        <button class="btn btn-tw" onclick="shareTwitter(true)">Twitter</button>
+      </div>
+      <button class="btn btn-ghost" onclick="copyLink()">&#128279; Copiar link</button>
+      <button class="btn btn-primary" onclick="resetGame()">Jugar de Nuevo</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEAR MISS OVERLAY -->
+<div class="result-overlay near-miss" id="nearOverlay">
+  <div class="result-card near-card">
+    <div class="result-emoji">&#128561;&#128293;</div>
+    <div class="result-title">¡CASI, CASI!</div>
+    <div class="result-amount" id="nearAmount">$7.780</div>
+    <div class="result-diff" id="nearDiff">Te pasaste por $0.003</div>
+    <div class="result-message" id="nearMessage">Estuviste RE cerca, ¡una moneda más y lo clavabas!</div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="playAgain()" id="nearPlayBtn">&#9981; Intentar de Nuevo</button>
+      <div class="share-row">
+        <button class="btn btn-wa" onclick="shareWhatsApp(false)">WhatsApp</button>
+        <button class="btn btn-tw" onclick="shareTwitter(false)">Twitter</button>
+      </div>
+      <div class="share-hint">Compartí para ganar +1 intento extra</div>
+    </div>
+  </div>
+</div>
+
+<!-- LOSE OVERLAY -->
+<div class="result-overlay lose" id="loseOverlay">
+  <div class="result-card lose-card">
+    <div class="result-emoji">&#128548;&#9981;</div>
+    <div class="result-title">¡TE PASASTE!</div>
+    <div class="result-amount" id="loseAmount">$9.450</div>
+    <div class="result-diff" id="loseDiff">Te fuiste largo por $1.673</div>
+    <div class="result-message" id="loseMessage">Tranqui, tenés más chances.</div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="playAgain()" id="losePlayBtn">&#9981; Volver a Cargar</button>
+      <div class="share-row">
+        <button class="btn btn-wa" onclick="shareWhatsApp(false)">WhatsApp</button>
+        <button class="btn btn-tw" onclick="shareTwitter(false)">Twitter</button>
+      </div>
+      <div class="share-hint">Compartí y sumá +1 intento extra &#127873;</div>
+    </div>
+  </div>
+</div>
+
+<!-- NO CHANCES OVERLAY -->
+<div class="result-overlay lose" id="noChancesOverlay">
+  <div class="result-card lose-card">
+    <div class="result-emoji">&#128546;&#9981;</div>
+    <div class="result-title">¡SE TE ACABARON LOS INTENTOS!</div>
+    <div class="result-message">Pero no te hagas drama. Compartí con tus amigos y ganá <strong style="color:var(--gold)">+3 intentos extra</strong> para seguir jugando.</div>
+    <div class="btn-group">
+      <div class="share-row">
+        <button class="btn btn-wa" onclick="shareWhatsApp(false); addBonusChances()">WhatsApp</button>
+        <button class="btn btn-tw" onclick="shareTwitter(false); addBonusChances()">Twitter</button>
+      </div>
+      <button class="btn btn-ghost" onclick="copyLink(); addBonusChances()">&#128279; Copiar link y ganar +3</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== GAME STATE ==========
+const TARGET = 7.777;
+const TOLERANCE = 0.0005;
+const PRICE_PER_LITER = 1999;
+let currentAmount = 0;
+let chances = 3;
+let bestScore = 0;
+let isPlaying = false;
+let isPumping = false;
+let gameEnded = false;
+let pumpInterval = null;
+let speed = 0;
+let baseSpeed = 0.08;
+let pumpStartTime = 0;
+let hasShared = false;
+let bonusGiven = false;
+
+// DOM
+const amountEl = document.getElementById('amountDisplay');
+const litersEl = document.getElementById('litersDisplay');
+const priceEl = document.getElementById('pricePerLiter');
+const diffEl = document.getElementById('diffIndicator');
+const chancesEl = document.getElementById('chancesCount');
+const bestEl = document.getElementById('bestScore');
+const pumpBtn = document.getElementById('pumpBtn');
+const pumpBody = document.getElementById('pumpBody');
+const casinoLights = document.getElementById('casinoLights');
+const speedFill = document.getElementById('speedBarFill');
+const pumpInstruction = document.getElementById('pumpInstruction');
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+// Nozzle selection (cosmetic)
+document.querySelectorAll('.nozzle').forEach(n => {
+  n.addEventListener('click', () => {
+    document.querySelectorAll('.nozzle').forEach(x => x.classList.remove('selected'));
+    n.classList.add('selected');
+  });
+});
+
+// ========== AUDIO ==========
+let audioCtx;
+function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+function playTick(freq = 800, dur = 0.03) {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.frequency.value = freq; g.gain.value = 0.05;
+  o.start(); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  o.stop(audioCtx.currentTime + dur);
+}
+function playNearSound() {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'sawtooth'; o.frequency.value = 600; g.gain.value = 0.08;
+  o.start(); o.frequency.linearRampToValueAtTime(1200, audioCtx.currentTime + 0.3);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+  o.stop(audioCtx.currentTime + 0.5);
+}
+function playWinSound() {
+  if (!audioCtx) return;
+  [523, 659, 784, 1047].forEach((f, i) => {
+    setTimeout(() => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.type = 'sine'; o.frequency.value = f; g.gain.value = 0.12;
+      o.start(); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+      o.stop(audioCtx.currentTime + 0.4);
+    }, i * 150);
+  });
+}
+function playLoseSound() {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'sawtooth'; o.frequency.value = 300; g.gain.value = 0.08;
+  o.start(); o.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+  o.stop(audioCtx.currentTime + 0.6);
+}
+
+// ========== HELPERS ==========
+function formatAmount(val) { return val.toFixed(3); }
+function formatLiters(amount) { return (amount * 1000 / PRICE_PER_LITER).toFixed(2); }
+
+// ========== PUMP MECHANICS ==========
+function startPumping() {
+  if (gameEnded || chances <= 0) return;
+  initAudio();
+  if (!isPlaying) { isPlaying = true; currentAmount = 0; updateDisplay(); }
+  isPumping = true;
+  pumpStartTime = Date.now();
+  speed = baseSpeed;
+  pumpBtn.classList.add('pressing');
+  pumpBody.classList.add('active');
+  pumpInstruction.textContent = '¡SOLTÁ PARA FRENAR!';
+
+  let lastTick = 0;
+  const TICK_INTERVAL = 50;
+
+  function pumpLoop() {
+    if (!isPumping) return;
+
+    // Speed curve: fast early, slows near target for tension
+    let targetSpeed;
+    if (currentAmount < 3) {
+      targetSpeed = 0.35 + (currentAmount / 3) * 0.25;
+    } else if (currentAmount < 5.5) {
+      targetSpeed = 0.60 + ((currentAmount - 3) / 2.5) * 0.15;
+    } else if (currentAmount < 7) {
+      targetSpeed = 0.75 + ((currentAmount - 5.5) / 1.5) * 0.05;
+    } else if (currentAmount < 7.6) {
+      targetSpeed = 0.30 + ((currentAmount - 7) / 0.6) * 0.08;
+    } else if (currentAmount < 7.9) {
+      targetSpeed = 0.38 + ((currentAmount - 7.6) / 0.3) * 0.05;
+    } else {
+      targetSpeed = 0.43 + ((currentAmount - 7.9) / 2) * 0.3;
+    }
+
+    // Micro-surges
+    if (currentAmount < 6.5 && Math.random() < 0.1) {
+      targetSpeed *= (1 + Math.random() * 0.5);
+    } else if (currentAmount >= 6.5 && Math.random() < 0.06) {
+      targetSpeed *= (1 + Math.random() * 0.2);
+    }
+
+    speed += (targetSpeed - speed) * 0.1;
+    currentAmount += speed * (TICK_INTERVAL / 1000) * 3;
+
+    if (currentAmount > 15.999) { currentAmount = 15.999; stopPumping(); return; }
+
+    updateDisplay();
+
+    const now = Date.now();
+    const tickRate = currentAmount > 7 ? 80 : currentAmount > 5 ? 150 : 300;
+    if (now - lastTick > tickRate) { playTick(400 + (currentAmount / TARGET) * 800, 0.02); lastTick = now; }
+
+    speedFill.style.width = Math.min((speed / 1.5) * 100, 100) + '%';
+    pumpInterval = setTimeout(pumpLoop, TICK_INTERVAL);
+  }
+  pumpLoop();
+}
+
+function stopPumping() {
+  if (!isPumping && !isPlaying) return;
+  isPumping = false;
+  pumpBtn.classList.remove('pressing');
+  pumpBody.classList.remove('active');
+  clearTimeout(pumpInterval);
+  speedFill.style.width = '0%';
+  if (!isPlaying) return;
+
+  gameEnded = true;
+  isPlaying = false;
+  chances--;
+  chancesEl.textContent = chances;
+
+  const diff = Math.abs(currentAmount - TARGET);
+  if (bestScore === 0 || diff < Math.abs(bestScore - TARGET)) {
+    bestScore = currentAmount;
+    bestEl.textContent = formatAmount(bestScore);
+  }
+  setTimeout(() => evaluateResult(), 200);
+}
+
+function evaluateResult() {
+  const diff = Math.abs(currentAmount - TARGET);
+  if (diff <= TOLERANCE) showWin();
+  else if (diff <= 0.05) showNearMiss(true);
+  else if (diff <= 1.0) showNearMiss(false);
+  else showLose();
+}
+
+// ========== DISPLAY ==========
+function updateDisplay() {
+  amountEl.textContent = formatAmount(currentAmount);
+  litersEl.textContent = formatLiters(currentAmount);
+
+  const diff = Math.abs(currentAmount - TARGET);
+
+  amountEl.classList.remove('near', 'exact', 'over');
+  casinoLights.classList.remove('on');
+  diffEl.className = 'diff-indicator';
+  diffEl.textContent = '';
+
+  if (currentAmount > TARGET + TOLERANCE) {
+    amountEl.classList.add('over');
+    diffEl.textContent = '+$' + (currentAmount - TARGET).toFixed(3);
+    diffEl.style.color = '#c00';
+  } else if (diff <= TOLERANCE) {
+    amountEl.classList.add('exact');
+    diffEl.textContent = '¡¡¡EXACTO!!!';
+    diffEl.style.color = '#c90';
+  } else if (diff <= 0.5) {
+    amountEl.classList.add('near');
+    casinoLights.classList.add('on');
+    if (diff <= 0.05) { diffEl.className = 'diff-indicator almost'; diffEl.textContent = '¡¡¡$' + diff.toFixed(3) + '!!!'; }
+    else if (diff <= 0.2) { diffEl.className = 'diff-indicator very-close'; diffEl.textContent = '¡$' + diff.toFixed(3) + '!'; }
+    else { diffEl.className = 'diff-indicator close'; diffEl.textContent = '-$' + diff.toFixed(3); }
+  } else if (diff <= 3) {
+    diffEl.textContent = '-$' + diff.toFixed(3);
+    diffEl.style.color = '#888';
+  }
+}
+
+// ========== RESULTS ==========
+function showWin() {
+  playWinSound();
+  document.getElementById('winAmount').textContent = '$' + formatAmount(currentAmount);
+  document.getElementById('winOverlay').classList.add('show');
+  document.getElementById('gameContainer').classList.add('shake');
+  startConfetti();
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200, 100, 500]);
+}
+
+function showNearMiss(veryClose) {
+  playNearSound();
+  const diff = currentAmount - TARGET;
+  const absDiff = Math.abs(diff);
+  document.getElementById('nearAmount').textContent = '$' + formatAmount(currentAmount);
+  document.getElementById('nearDiff').textContent = diff > 0 ? 'Te pasaste por $' + absDiff.toFixed(3) : 'Te faltaron $' + absDiff.toFixed(3);
+  if (veryClose) {
+    document.getElementById('nearMessage').innerHTML = '¡NO PUEDE SER! Estuviste a <strong style="color:var(--gold)">centavos</strong>. ¡Dale, una más!';
+  } else {
+    const msgs = ['¡Uh, por un pelito! La próxima es tuya, crack.', '¡Estuviste ahí nomás! Dale que va.', '¡Casi casi! Esa mano la sentiste, ¿no?', '¡Re cerca! Aflojale un toque al dedo.'];
+    document.getElementById('nearMessage').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  }
+  if (chances <= 0 && !bonusGiven) {
+    document.getElementById('nearPlayBtn').textContent = '📲 Compartí para +3 intentos';
+    document.getElementById('nearPlayBtn').onclick = () => { document.getElementById('nearOverlay').classList.remove('show'); document.getElementById('noChancesOverlay').classList.add('show'); };
+  }
+  document.getElementById('nearOverlay').classList.add('show');
+  document.getElementById('gameContainer').classList.add('shake');
+
+  if (veryClose) {
+    amountEl.classList.add('near');
+    let fc = 0;
+    const fi = setInterval(() => {
+      if (fc % 2 === 0) { amountEl.textContent = '7.777'; amountEl.classList.add('exact'); amountEl.classList.remove('near'); }
+      else { amountEl.textContent = formatAmount(currentAmount); amountEl.classList.remove('exact'); amountEl.classList.add('near'); }
+      fc++;
+      if (fc > 8) { clearInterval(fi); amountEl.textContent = formatAmount(currentAmount); amountEl.classList.remove('exact'); }
+    }, 120);
+  }
+  if (navigator.vibrate) navigator.vibrate([50, 30, 50, 30, 50]);
+}
+
+function showLose() {
+  playLoseSound();
+  const diff = currentAmount - TARGET;
+  const absDiff = Math.abs(diff);
+  document.getElementById('loseAmount').textContent = '$' + formatAmount(currentAmount);
+  document.getElementById('loseDiff').textContent = diff > 0 ? 'Te pasaste por $' + absDiff.toFixed(3) : 'Te faltaron $' + absDiff.toFixed(3);
+  const msgs = ['La onda es ir de a poquito. ¡Vos podés!', 'Ojo con el dedo heavy. ¡Suavecito!', 'Tranqui, le vas a agarrar la mano.', 'Está jodido, ¿no? Pero se puede. ¡Dale!'];
+  document.getElementById('loseMessage').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  if (chances <= 0 && !bonusGiven) {
+    document.getElementById('losePlayBtn').textContent = '📲 Compartí para +3 intentos';
+    document.getElementById('losePlayBtn').onclick = () => { document.getElementById('loseOverlay').classList.remove('show'); document.getElementById('noChancesOverlay').classList.add('show'); };
+  }
+  document.getElementById('loseOverlay').classList.add('show');
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+}
+
+// ========== PLAY AGAIN ==========
+function playAgain() {
+  if (chances <= 0 && !bonusGiven) { hideAllOverlays(); document.getElementById('noChancesOverlay').classList.add('show'); return; }
+  hideAllOverlays(); resetRound();
+}
+function resetGame() { hideAllOverlays(); stopConfetti(); resetRound(); }
+function resetRound() {
+  currentAmount = 0; isPlaying = false; gameEnded = false; isPumping = false; speed = 0;
+  amountEl.classList.remove('near', 'exact', 'over');
+  casinoLights.classList.remove('on');
+  document.getElementById('gameContainer').classList.remove('shake');
+  pumpInstruction.textContent = 'MANTENÉ PRESIONADO PARA CARGAR';
+  updateDisplay();
+}
+function hideAllOverlays() { document.querySelectorAll('.result-overlay').forEach(o => o.classList.remove('show')); }
+
+// ========== SHARING ==========
+function getShareText(won) {
+  if (won) return '⚽🏆 ¡CLAVÉ $7.777 exactos en el surtidor de YPF x Sh! y estoy participando por un viaje al Mundial 2026! 🇦🇷 ¿Vos podés? 👉 ';
+  return '⛽ Estoy intentando clavar $7.777 exactos en el surtidor de YPF x Sh! para ganar un viaje al Mundial 2026 ⚽🇦🇷 ¡Está RE difícil! ¿Vos podés? 👉 ';
+}
+const SHARE_URL = 'https://www.drinksh.com/ypf-mundial';
+function shareWhatsApp(won) { window.open('https://wa.me/?text=' + encodeURIComponent(getShareText(won) + SHARE_URL), '_blank'); markShared(); }
+function shareTwitter(won) { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(getShareText(won)) + '&url=' + encodeURIComponent(SHARE_URL), '_blank'); markShared(); }
+function copyLink() {
+  const t = getShareText(false) + SHARE_URL;
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => alert('¡Link copiado! Pegalo donde quieras 🎉'));
+  else prompt('Copiá este link:', t);
+  markShared();
+}
+function markShared() { hasShared = true; }
+function addBonusChances() {
+  if (!bonusGiven) { bonusGiven = true; chances += 3; chancesEl.textContent = chances; setTimeout(() => { hideAllOverlays(); resetRound(); }, 500); }
+}
+
+// ========== CONFETTI ==========
+let confettiParticles = [], confettiActive = false, confettiRAF;
+function startConfetti() {
+  confettiActive = true; confettiParticles = [];
+  const colors = ['#ffd700', '#ff2d7b', '#ff6a00', '#39ff14', '#0055a5', '#fff'];
+  for (let i = 0; i < 200; i++) confettiParticles.push({ x: Math.random()*canvas.width, y: -10-Math.random()*canvas.height*0.5, w: 4+Math.random()*8, h: 4+Math.random()*6, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*4, vy: 2+Math.random()*4, rot: Math.random()*Math.PI*2, rotSpeed: (Math.random()-0.5)*0.15, wobble: Math.random()*Math.PI*2, wobbleSpeed: 0.03+Math.random()*0.05 });
+  function anim() {
+    if (!confettiActive) return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    confettiParticles.forEach(p => { p.x += p.vx+Math.sin(p.wobble)*0.5; p.y += p.vy; p.rot += p.rotSpeed; p.wobble += p.wobbleSpeed; p.vy += 0.02;
+      if (p.y < canvas.height+20) { alive = true; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0,1-p.y/canvas.height); ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }
+    });
+    if (alive) confettiRAF = requestAnimationFrame(anim); else confettiActive = false;
+  }
+  anim();
+  setTimeout(() => { if (confettiActive) for (let i = 0; i < 100; i++) confettiParticles.push({ x: Math.random()*canvas.width, y: -10-Math.random()*100, w: 4+Math.random()*8, h: 4+Math.random()*6, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*6, vy: 2+Math.random()*5, rot: Math.random()*Math.PI*2, rotSpeed: (Math.random()-0.5)*0.2, wobble: Math.random()*Math.PI*2, wobbleSpeed: 0.03+Math.random()*0.05 }); }, 800);
+}
+function stopConfetti() { confettiActive = false; cancelAnimationFrame(confettiRAF); ctx.clearRect(0,0,canvas.width,canvas.height); }
+
+// ========== EVENTS ==========
+pumpBtn.addEventListener('mousedown', e => { e.preventDefault(); if (!gameEnded) startPumping(); });
+document.addEventListener('mouseup', () => { if (isPumping) stopPumping(); });
+pumpBtn.addEventListener('touchstart', e => { e.preventDefault(); if (!gameEnded) startPumping(); }, { passive: false });
+document.addEventListener('touchend', () => { if (isPumping) stopPumping(); });
+document.addEventListener('touchcancel', () => { if (isPumping) stopPumping(); });
+document.addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); if (!gameEnded) startPumping(); } });
+document.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); if (isPumping) stopPumping(); } });
+pumpBtn.addEventListener('contextmenu', e => e.preventDefault());
+
+// INIT
+updateDisplay();
+</script>
+</body>
+</html>
